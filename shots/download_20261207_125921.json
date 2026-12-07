@@ -1,0 +1,133 @@
+{
+  "id": "download_20261207_125921",
+  "title": "To the Wonder — Sol Poniente Rasante Exterior (2.39:1)",
+  "preset_blocking": "generic",
+  "status": "done",
+  "image": "/shots/download_20261207_125921.png",
+  "aspect_ratio": "2.39:1",
+  "world": {
+    "mode": "sky",
+    "kelvin": 8800,
+    "strength": 0.135
+  },
+  "updated_at": "2026-12-07T13:11:48",
+  "notes": "To the Wonder (DP Emmanuel Lubezki, 2.39:1, ~55mm T2.2, WB 5400K). Exterior abierto en hora dorada con cielo tormentoso azul-grisáceo (~8800K) y horizonte bajo en el 25% inferior. Iluminación 100% natural de dos componentes reales: (1) Sol poniente muy bajo y duro (~3000K, elevación ~6°, azimut -62° izquierda-delante) que impacta directo en ojos, pómulo izquierdo y mechones de pelo; (2) Cielo tormentoso frío (~8800K) que rellena suavemente el lado en sombra del rostro y forma el fondo superior. Sin luces artificiales ni habitación.",
+  "room": null,
+  "pins": [
+    {
+      "id": "key",
+      "num": 1,
+      "x": 20,
+      "y": 32,
+      "color": "#f59e0b",
+      "label": "Sol poniente rasante (3000K · elev. ~6° · Hard) entrando desde izquierda-delante hacia ojos y pómulo izquierdo"
+    },
+    {
+      "id": "sky_fill",
+      "num": 2,
+      "x": 82,
+      "y": 24,
+      "color": "#f59e0b",
+      "label": "Cielo tormentoso frío (8800K · luz difusa omnidireccional) como único relleno natural del lado en sombra"
+    },
+    {
+      "id": "bg",
+      "num": 3,
+      "x": 16,
+      "y": 84,
+      "color": "#8b5cf6",
+      "label": "Horizonte bajo de campo oscuro (25% inferior del encuadre, desenfocado a T2.2)"
+    }
+  ],
+  "camera": {
+    "id": "camera",
+    "name": "Cámara (35mm · 55mm · T2.2 · WB 5400K)",
+    "x": 0,
+    "y": -2.45,
+    "z": 1.44,
+    "look_at": [
+      0,
+      0,
+      1.54
+    ],
+    "sensor_width_mm": 24.89,
+    "focal_mm": 55,
+    "anamorphic_squeeze": 1,
+    "t_stop": 2.2,
+    "white_balance_k": 5400,
+    "white_balance_tint": 0,
+    "exposure_ev": -0.1,
+    "look": "AgX - Medium Contrast"
+  },
+  "subject": {
+    "id": "subject",
+    "name": "Sujeto (3/4 mirando a izq. -25°)",
+    "x": 0.04,
+    "y": 0,
+    "z": 1.62,
+    "yaw_deg": -25,
+    "pitch_deg": 4,
+    "roll_deg": 0,
+    "skin_color": "#c89d82",
+    "hair_color": "#3d291c",
+    "outfit_color": "#1a1c22"
+  },
+  "background": {
+    "id": "bg",
+    "name": "Horizonte Exterior — Pradera Oscura (Y=+12m)",
+    "x": 0,
+    "y": 12,
+    "angle_deg": 0,
+    "width": 28,
+    "depth": 0.5,
+    "height": 1.38,
+    "color_hex": "#6b5040",
+    "roughness": 0.95,
+    "ribbed": false,
+    "emissive": false
+  },
+  "lights": [
+    {
+      "id": "key",
+      "role": "key",
+      "name": "Key — Sol Poniente Rasante (3000K · Elev. 6°)",
+      "fixture": "Sol natural directo bajo en horizonte (sin difusión)",
+      "diffusion": "Bare / Sin difusión (0 stops)",
+      "x": -5.2,
+      "y": 0.75,
+      "z": 1.88,
+      "width": 0.25,
+      "height": 0.25,
+      "spread_deg": 35,
+      "kelvin": 3000,
+      "gel_color": "#ffd296",
+      "watts": 52,
+      "ev": 0,
+      "color": "#f59e0b",
+      "enabled": true
+    },
+    {
+      "id": "sky_fill",
+      "role": "fill",
+      "name": "Fill — Cielo Tormentoso Nublado (8800K)",
+      "fixture": "Bóveda celeste natural fría (ambiente exterior)",
+      "diffusion": "Full Grid Cloth (~2.2 stops)",
+      "x": 2.6,
+      "y": -1.4,
+      "z": 3.4,
+      "width": 4,
+      "height": 2.8,
+      "spread_deg": 150,
+      "kelvin": 8800,
+      "gel_color": "#b8cce8",
+      "watts": 3.5,
+      "ev": -2.5,
+      "color": "#38bdf8",
+      "enabled": true
+    }
+  ],
+  "modifiers": [],
+  "calibration_status": "reviewing",
+  "calibration_progress": 100,
+  "calibration_message": "Render listo — Pega 'Verifica y calibra el render en Blender' en Antigravity para comparar visualmente e iterar hasta ≥95%."
+}

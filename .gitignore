@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+config.json
+pending_*.json
+shots/_render_*.png
+shots/_falsecolor_*.png
+.DS_Store
+Thumbs.db

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cinema Lighting Forensics Studio — Local App</title>
+  <style>
+    :root {
+      --bg: #0c0e12;
+      --card: #141820;
+      --panel: #10131a;
+      --border: #252b38;
+      --text: #eef2f7;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --amber: #f59e0b;
+      --purple: #a855f7;
+      --green: #22c55e;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 18px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand h1 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+    .badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    button, select, input[type="text"], input[type="number"], input[type="password"] {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-family: inherit;
+    }
+    button { cursor: pointer; transition: border-color 0.15s, background 0.15s; font-weight: 500; }
+    button:hover { border-color: var(--primary); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    button.primary {
+      background: var(--primary-dark);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+    button.primary:hover { background: #0369a1; }
+    button.ai-btn {
+      background: #6d28d9;
+      border-color: #a855f7;
+      color: #fff;
+      font-weight: 600;
+    }
+    button.ai-btn:hover { background: #5b21b6; }
+    button.danger { border-color: #7f1d1d; color: #fca5a5; }
+    button.danger:hover { border-color: var(--red); background: #450a0a; }
+    .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 99px; margin-right: 5px; vertical-align: middle; }
+
+    /* Visual History Filmstrip */
+    .history-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      background: #0f1218;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .history-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      white-space: nowrap;
+      margin-right: 4px;
+    }
+    .history-list {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+    }
+    .hist-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 8px 5px 5px;
+      border-radius: 7px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      min-width: 185px;
+      max-width: 230px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .hist-card:hover { border-color: #475569; }
+    .hist-card.active { border-color: var(--primary); background: #162030; }
+    .hist-thumb {
+      width: 58px;
+      height: 32px;
+      object-fit: cover;
+      border-radius: 4px;
+      background: #000;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .hist-meta { overflow: hidden; flex: 1; }
+    .hist-title { font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hist-sub { font-size: 10px; color: var(--muted); font-family: ui-monospace, monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hist-del {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 17px;
+      height: 17px;
+      padding: 0;
+      border-radius: 4px;
+      font-size: 11px;
+      line-height: 15px;
+      text-align: center;
+      background: rgba(12,14,18,0.85);
+      border: 1px solid transparent;
+      color: var(--muted);
+      display: none;
+    }
+    .hist-card:hover .hist-del { display: block; }
+    .hist-del:hover { color: #fff; border-color: var(--red); background: #7f1d1d; }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 44% 56%;
+      gap: 12px;
+      padding: 10px 16px 12px;
+      min-height: 0;
+    }
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+    }
+    @media (max-width: 1050px) { main { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .frame-wrap {
+      position: relative;
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .frame-wrap.dragover { outline: 2px dashed var(--primary); outline-offset: -4px; }
+    .frame-wrap img { width: 100%; height: auto; display: block; }
+    .drop-hint {
+      position: absolute;
+      inset: 0;
+      background: rgba(2, 132, 199, 0.25);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      pointer-events: none;
+    }
+    .frame-wrap.dragover .drop-hint { display: flex; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 2px solid #fff;
+      color: #000;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.65);
+    }
+    .physics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .metric-box { background: var(--panel); border: 1px solid var(--border); border-radius: 7px; padding: 7px 9px; }
+    .metric-label { font-size: 10.5px; color: var(--muted); }
+    .metric-val { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; margin-top: 2px; }
+    .notes-box { background: var(--panel); border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; font-size: 12px; color: var(--muted); }
+
+    .plot-container {
+      flex: 1;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      min-height: 420px;
+    }
+    #plot-svg { width: 100%; height: 100%; flex: 1; display: block; user-select: none; touch-action: none; }
+    .plot-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(12, 14, 18, 0.86);
+      backdrop-filter: blur(4px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+      padding: 24px;
+      z-index: 15;
+    }
+    .plot-overlay h3 { margin: 0; font-size: 16px; }
+    .plot-overlay p { margin: 0; font-size: 12.5px; color: var(--muted); max-width: 420px; }
+    .elev-container {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    #elev-svg { width: 100%; height: 165px; display: block; user-select: none; touch-action: none; }
+    .draggable { cursor: grab; }
+    .draggable:active { cursor: grabbing; }
+    .sel-ring { stroke-dasharray: 5 4; pointer-events: none; }
+
+    .dock {
+      margin: 4px 18px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .pill { padding: 5px 10px; border-radius: 6px; font-size: 12px; border: 1px solid var(--border); background: var(--panel); color: var(--muted); cursor: pointer; }
+    .pill.active { background: var(--primary-dark); border-color: var(--primary); color: #fff; font-weight: 600; }
+    .fields-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; align-items: end; }
+    .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .field.span-2 { grid-column: span 2; }
+    .field.span-full { grid-column: 1 / -1; }
+    .field label { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .field input[type="number"], .field select, .field input[type="text"] { width: 100%; min-width: 0; }
+    .kelvin-dot { display: inline-block; width: 10px; height: 10px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.4); vertical-align: middle; margin-left: 4px; }
+
+    #toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      max-width: 440px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #1e293b;
+      border: 1px solid var(--primary);
+      color: #fff;
+      font-size: 12px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.6);
+      display: none;
+      z-index: 999;
+    }
+    .toggle-lbl { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--muted); cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Cinema Lighting Forensics Studio</h1>
+      <span class="badge">HTTP Local · 1:1 Metros</span>
+    </div>
+    <div class="toolbar-group">
+      <input id="file-input" type="file" accept="image/*" style="display:none" />
+      <button id="btn-undo" title="Deshacer (Ctrl+Z)" disabled>↶</button>
+      <button id="btn-redo" title="Rehacer (Ctrl+Y)" disabled>↷</button>
+      <button id="btn-reset" title="Revertir todos los cambios al análisis original">↺ Restablecer</button>
+      <button id="btn-upload">+ Nuevo Frame</button>
+      <button id="btn-run-study-top" class="ai-btn">🎬 Ejecutar estudio de luz</button>
+      <button id="btn-save">Guardar</button>
+      <button id="btn-copy-py">Copiar .py</button>
+      <button id="btn-dl-json">JSON</button>
+      <button id="btn-send-blender" class="primary">Enviar a Blender (Live)</button>
+      <button id="btn-match-fc" title="Renderiza la cámara actual de Blender y genera la comparativa 2×2 RGB + False Color IRE">🎨 Match False Color</button>
+      <span id="blender-status" class="badge" style="font-weight:600;">⚪ Sin enviar</span>
+    </div>
+  </header>
+
+  <!-- Live Status Banner: cleanly distinguishes 'Working' (spinner) vs 'Action Required' (copy button) -->
+  <div id="work-banner" style="display:none;align-items:center;gap:12px;padding:7px 18px;background:#1e1b0d;border-bottom:1px solid #f59e0b;color:#fde68a;font-size:12px;font-weight:600;">
+    <span id="work-spinner" style="display:inline-block;width:11px;height:11px;border:2px solid #f59e0b;border-top-color:transparent;border-radius:50%;animation:spin 0.8s linear infinite;"></span>
+    <span id="work-text" style="flex:1;">Trabajando...</span>
+    <button id="work-copy-btn" style="display:none;padding:3px 10px;font-size:11.5px;background:#6d28d9;border-color:#a855f7;color:#fff;">📋 Copiar comando</button>
+    <div id="work-bar-wrap" style="width:160px;height:7px;background:#292524;border-radius:99px;overflow:hidden;border:1px solid #78350f;">
+      <div id="work-bar" style="width:20%;height:100%;background:linear-gradient(90deg,#f59e0b,#38bdf8);transition:width 0.3s;"></div>
+    </div>
+  </div>
+  <style>@keyframes spin { to { transform: rotate(360deg); } }</style>
+
+  <!-- Persistent Visual History Filmstrip -->
+  <section class="history-bar">
+    <span class="history-label">Historial (<span id="hist-count">0</span>)</span>
+    <div id="history-list" class="history-list"></div>
+  </section>
+
+  <main>
+    <!-- LEFT COLUMN: Reference Frame + Inspector right below it (zero scroll!) -->
+    <div class="col-stack">
+      <section class="card">
+        <div class="card-head">
+          <span class="card-title">Frame de Referencia (arrastra una imagen nueva)</span>
+          <div class="toolbar-group">
+            <label class="toggle-lbl"><input id="tog-falsecolor" type="checkbox" /> False Color</label>
+            <label class="toggle-lbl"><input id="tog-pins" type="checkbox" checked /> Pines</label>
+          </div>
+        </div>
+        <div id="frame-wrap" class="frame-wrap">
+          <img id="ref-img" src="" alt="Frame de referencia" />
+          <canvas id="fc-canvas" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;z-index:2;"></canvas>
+          <div id="pins-layer" style="z-index:4;"></div>
+          <div id="pin-caption" style="position:absolute;left:8px;right:8px;bottom:8px;background:rgba(12,14,18,0.88);border:1px solid var(--border);border-radius:6px;padding:5px 9px;font-size:11.5px;color:#fff;display:none;pointer-events:none;z-index:12;"></div>
+          <div class="drop-hint">Suelta el frame aquí para añadirlo al historial</div>
+        </div>
+        <div class="physics-grid">
+          <div class="metric-box">
+            <div class="metric-label">Key Tamaño Angular</div>
+            <div id="stat-theta" class="metric-val" style="color:var(--amber)">—</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Calidad Sombra Key</div>
+            <div id="stat-quality" class="metric-val">—</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">HFOV Cámara</div>
+            <div id="stat-hfov" class="metric-val" style="color:var(--primary)">—</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Ancho Fondo Visible</div>
+            <div id="stat-bgw" class="metric-val" style="color:#a78bfa">—</div>
+          </div>
+        </div>
+        <div id="shot-notes" class="notes-box"></div>
+      </section>
+
+      <!-- INSPECTOR CARD: Directly under Reference Frame -->
+      <section class="card" style="flex:1">
+        <div class="card-head">
+          <div id="pill-row" class="pill-row"></div>
+          <div class="toolbar-group">
+            <span id="selected-summary" class="badge"></span>
+            <button id="btn-toggle-item" style="display:none">Desactivar</button>
+            <button id="btn-delete-item" class="danger" style="display:none">Eliminar</button>
+          </div>
+        </div>
+        <div id="fields-grid" class="fields-grid"></div>
+      </section>
+    </div>
+
+    <!-- RIGHT COLUMN: Full-height Top-Down Plot + Elevation Z View -->
+    <section class="card">
+      <div class="card-head">
+        <span class="card-title">Planta Cenital Interactiva (rueda = zoom · botón medio = mover)</span>
+        <div class="toolbar-group">
+          <label class="toggle-lbl"><input id="tog-beams" type="checkbox" checked /> Haces</label>
+          <label class="toggle-lbl"><input id="tog-fov" type="checkbox" checked /> FOV</label>
+          <label class="toggle-lbl"><input id="tog-dist" type="checkbox" checked /> Cotas</label>
+          <button id="btn-fit-plot" title="Centrar y encuadrar toda la planta">⌖ Encuadrar</button>
+          <button id="btn-add-light">+ Luz</button>
+          <button id="btn-add-neg">+ Neg. Fill</button>
+        </div>
+      </div>
+      <div class="plot-container">
+        <svg id="plot-svg" viewBox="0 0 720 460" preserveAspectRatio="xMidYMid meet"></svg>
+        <div id="plot-overlay" class="plot-overlay">
+          <h3 id="ov-title">Frame listo para estudio de iluminación</h3>
+          <p id="ov-desc">Pulsa el botón para solicitar el análisis forense completo (habitación, luces, azimut, altura Z y blocking en Blender).</p>
+          <button id="btn-run-study" class="primary" style="padding: 9px 18px; font-size: 13px;">🎬 Ejecutar estudio de luz</button>
+        </div>
+      </div>
+      <div class="card-head" style="margin-top:2px">
+        <span class="card-title">Estudio de Altura Z / Alzado Frontal (arrastra para cambiar altura Z e inclinación φ)</span>
+        <span id="stat-elev" class="badge" style="color:var(--amber)">—</span>
+      </div>
+      <div class="elev-container">
+        <svg id="elev-svg" viewBox="0 0 720 165" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+    </section>
+  </main>
+
+  <!-- False Color 2x2 Comparison Modal -->
+  <div id="fc-modal" style="display:none;position:fixed;inset:0;background:rgba(8,10,15,0.88);backdrop-filter:blur(4px);z-index:999;align-items:center;justify-content:center;padding:18px;">
+    <div style="background:#14171f;border:1px solid #2b3242;border-radius:10px;max-width:1280px;width:96%;max-height:94vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,0.7);">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid #252b38;gap:12px;">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <strong style="font-size:13.5px;color:#fff;">🎨 Match de Composición y Luminancia — False Color (IRE)</strong>
+          <span id="fc-ire-badge" class="badge" style="color:#fde68a;">—</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button id="btn-fc-refresh" class="primary">↻ Re-renderizar desde Blender</button>
+          <a id="btn-fc-download" href="#" download="falsecolor_match.png" style="text-decoration:none;"><button type="button">⬇ Descargar PNG</button></a>
+          <button id="btn-fc-close">✕ Cerrar</button>
+        </div>
+      </div>
+      <div id="fc-body" style="padding:12px;overflow:auto;display:flex;align-items:center;justify-content:center;min-height:280px;background:#0c0e12;">
+        <div id="fc-loading" style="display:none;color:#fde68a;font-size:13px;font-weight:600;">⏳ Renderizando cámara actual en Blender (Cycles GPU) y generando False Color 2×2...</div>
+        <img id="fc-img" src="" alt="Comparativa False Color 2x2" style="display:none;max-width:100%;max-height:78vh;border-radius:6px;border:1px solid #252b38;" />
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

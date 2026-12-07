@@ -1,0 +1,148 @@
+{
+  "id": "bedroom_sunlight_01",
+  "title": "Dormitorio — Sol Lateral Tardío (+84° Der. · Ventana Der.)",
+  "preset_blocking": "bedroom_sunlight",
+  "status": "done",
+  "image": "/shots/bedroom_sunlight_01.jpg",
+  "face_box": [34, 16, 54, 48],
+  "torso_box": [35, 44, 66, 95],
+  "aspect_ratio": "1.85:1",
+  "world": {
+    "mode": "sky",
+    "kelvin": 5200,
+    "strength": 3.2
+  },
+  "updated_at": "2026-12-02T10:10:00",
+  "notes": "Plano medio en dormitorio (Super 35 esférico 28mm T2.4, 1.85:1, WB 5500K, Exp -0.25 EV, AgX base). Sol duro lateral tardío desde ventana derecha (4000K, X=+5.4m, Y=-0.85m, Z=2.65m, spread 85°, 195W) recortado físicamente por el dintel y jamba trasera de la ventana (Y=-1.08..+0.72m, Z=0.55..2.03m) para iluminar antebrazo, camiseta, manta y balda centro-baja dejando estantería superior, lámpara APAGADA y chimenea en rebote natural de cielo (5200K, 3.2) y paredes crema (albedo 0.62).",
+  "room": {
+    "width": 5.2,
+    "depth": 4.8,
+    "height": 2.9,
+    "center_x": 0.0,
+    "center_y": -0.3,
+    "wall_albedo": 0.62,
+    "wall_color": "#d4c8b8",
+    "window": {
+      "wall": "right",
+      "y": -0.18,
+      "width": 1.8,
+      "sill_z": 0.55,
+      "top_z": 2.03
+    }
+  },
+  "pins": [
+    {
+      "id": "key",
+      "num": 1,
+      "x": 74.0,
+      "y": 54.0,
+      "color": "#f59e0b",
+      "label": "Sol directo tardío entrando desde ventana DERECHA (4000K, Hard, X=+5.4m, Z=2.65m)"
+    },
+    {
+      "id": "bg",
+      "num": 2,
+      "x": 91.0,
+      "y": 47.0,
+      "color": "#8b5cf6",
+      "label": "Lámpara de mesilla APAGADA"
+    },
+    {
+      "id": "bg",
+      "num": 3,
+      "x": 18.0,
+      "y": 32.0,
+      "color": "#8b5cf6",
+      "label": "Chimenea y pared izquierda en sombra suave por rebote de habitación"
+    },
+    {
+      "id": "bg",
+      "num": 4,
+      "x": 16.0,
+      "y": 78.0,
+      "color": "#8b5cf6",
+      "label": "Manta en primer plano recibiendo haz directo de sol desde derecha"
+    }
+  ],
+  "camera": {
+    "id": "camera",
+    "name": "Cámara (Super 35 Esférico · 28mm T2.4 · WB 5500K)",
+    "x": 0.08,
+    "y": -2.18,
+    "z": 1.16,
+    "look_at": [0.08, 0.0, 1.08],
+    "sensor_width_mm": 24.89,
+    "focal_mm": 28.0,
+    "anamorphic_squeeze": 1.0,
+    "t_stop": 2.4,
+    "white_balance_k": 5500,
+    "white_balance_tint": 0.0,
+    "exposure_ev": -0.25,
+    "look": "None"
+  },
+  "subject": {
+    "id": "subject",
+    "name": "Sujeto (sentada en cama · Z=1.15m)",
+    "x": 0.0,
+    "y": 0.0,
+    "z": 1.15,
+    "yaw_deg": -6,
+    "pitch_deg": -12,
+    "roll_deg": 8,
+    "skin_color": "#c99a82",
+    "hair_color": "#2b1b14",
+    "outfit_color": "#8c8984"
+  },
+  "background": {
+    "id": "bg",
+    "name": "Chimenea + Estantería de Libros + Lámpara OFF (Y=+1.9m)",
+    "x": 0.0,
+    "y": 1.9,
+    "angle_deg": 0,
+    "width": 5.2,
+    "depth": 0.35,
+    "height": 2.9,
+    "color_hex": "#d4c8b8",
+    "roughness": 0.78,
+    "ribbed": false,
+    "emissive": false,
+    "practicals": []
+  },
+  "lights": [
+    {
+      "id": "key",
+      "role": "key",
+      "name": "Key — Sol Tardío Ventana Der. (4000K · Hard)",
+      "fixture": "Sol directo tardío / ARRI M18 HMI exterior (ventana derecha)",
+      "diffusion": "Bare / Sin difusión (0 stops)",
+      "x": 5.4,
+      "y": -0.85,
+      "z": 2.65,
+      "width": 0.32,
+      "height": 0.32,
+      "spread_deg": 85,
+      "kelvin": 4000,
+      "gel_color": "#ffffff",
+      "watts": 195,
+      "ev": 0.0,
+      "color": "#f59e0b",
+      "enabled": true
+    }
+  ],
+  "modifiers": [
+    {
+      "id": "negfill",
+      "type": "negative_fill",
+      "name": "Negative Fill (desactivado para rebote natural)",
+      "x": -1.85,
+      "y": -0.45,
+      "z": 1.25,
+      "width": 1.8,
+      "height": 2.0,
+      "enabled": false
+    }
+  ],
+  "calibration_status": "calibrating",
+  "calibration_progress": 60,
+  "calibration_message": "Iteración 3: Elevando cielo exterior (3.2) y albedo de paredes (0.62) para recuperar sombras en chimenea/cuadro/estantería, y ajustando recorte geométrico de ventana..."
+}

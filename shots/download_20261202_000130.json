@@ -1,0 +1,279 @@
+{
+  "id": "download_20261202_000130",
+  "title": "Teen Spirit — Audición Contraluz Ventana (2.39:1)",
+  "preset_blocking": "generic",
+  "status": "done",
+  "image": "/shots/download_20261202_000130.png",
+  "aspect_ratio": "2.39:1",
+  "world": {
+    "mode": "black",
+    "haze": 0.0045
+  },
+  "updated_at": "2026-12-07T12:59:21",
+  "notes": "Teen Spirit (DP Autumn Durald Arkapaw, 2x Anamórfico 65mm T2.0, 2.39:1). Sala de ensayo de yeso claro con gran ventana doble en la pared trasera derecha (Y=+5.3m, con crucetas reales) y bruma sutil. La luz natural nublada (6500K) entra por detrás de esa ventana generando el contraluz/rim derecho y el brillo atmosférico, apoyada por un rebote lateral-trasero derecho suave (5800K) y Negative Fill a la izquierda para sostener el contraste facial (~2.7 stops).",
+  "room": {
+    "width": 7.6,
+    "depth": 8.6,
+    "height": 3.4,
+    "center_x": 0,
+    "center_y": 1,
+    "wall_albedo": 0.62,
+    "wall_color": "#bfc6b8",
+    "window": {
+      "wall": "back",
+      "x": 1.85,
+      "width": 2,
+      "sill_z": 1.38,
+      "top_z": 2.95,
+      "mullions_x": 3,
+      "mullions_z": 2
+    }
+  },
+  "pins": [
+    {
+      "id": "back_window",
+      "num": 1,
+      "x": 85,
+      "y": 28,
+      "color": "#f59e0b",
+      "label": "Luz exterior nublada (6500K) entrando por la ventana trasera derecha con crucetas"
+    },
+    {
+      "id": "key",
+      "num": 2,
+      "x": 63,
+      "y": 38,
+      "color": "#f59e0b",
+      "label": "Wrap lateral-trasero derecho suave (5800K · 1/2 Grid) modelando mejilla y hombro derecho"
+    },
+    {
+      "id": "negfill",
+      "num": 3,
+      "x": 28,
+      "y": 48,
+      "color": "#8b5cf6",
+      "label": "Negative Fill a izquierda (mantiene el lado izquierdo del rostro en sombra controlada)"
+    },
+    {
+      "id": "bg",
+      "num": 4,
+      "x": 26,
+      "y": 22,
+      "color": "#8b5cf6",
+      "label": "Pared de yeso claro + fila de siluetas desenfocadas a Y=+4.6m (T2.0 anamórfico)"
+    }
+  ],
+  "camera": {
+    "id": "camera",
+    "name": "Cámara (35mm Anamórfico 2x · 65mm · T2.0)",
+    "x": 0,
+    "y": -2.05,
+    "z": 1.54,
+    "look_at": [
+      0,
+      0,
+      1.56
+    ],
+    "sensor_width_mm": 21.95,
+    "focal_mm": 65,
+    "anamorphic_squeeze": 2,
+    "t_stop": 2,
+    "white_balance_k": 5800,
+    "white_balance_tint": 2,
+    "exposure_ev": -0.18,
+    "look": "AgX - Medium Contrast"
+  },
+  "subject": {
+    "id": "subject",
+    "name": "Sujeto (Violet — frente a cámara 0°)",
+    "x": 0,
+    "y": 0,
+    "z": 1.66,
+    "yaw_deg": 0,
+    "skin_color": "#b89180",
+    "hair_color": "#9b855e",
+    "outfit_color": "#6a7b84"
+  },
+  "background": {
+    "id": "bg",
+    "name": "Pared Estudio + Ventana Trasera (Y=+5.3m)",
+    "x": 0,
+    "y": 5.3,
+    "angle_deg": 0,
+    "width": 7.6,
+    "depth": 0.3,
+    "height": 3.4,
+    "color_hex": "#bfc6b8",
+    "roughness": 0.9,
+    "skip_wall": true,
+    "practicals": [
+      {
+        "name": "PROP_Exterior_OvercastSky",
+        "shape": "cube",
+        "x": 1.85,
+        "y": 6.1,
+        "z": 2.15,
+        "width": 2.8,
+        "depth": 0.05,
+        "height": 2.4,
+        "rot_deg": [
+          0,
+          0,
+          0
+        ],
+        "color_hex": "#eef3f0",
+        "strength": 1.85
+      }
+    ],
+    "props": [
+      {
+        "name": "PROP_Extra_1",
+        "shape": "cylinder",
+        "x": -2.55,
+        "y": 4.65,
+        "z": 0.85,
+        "width": 0.38,
+        "depth": 0.26,
+        "height": 1.65,
+        "color_hex": "#16181a"
+      },
+      {
+        "name": "PROP_Extra_2",
+        "shape": "cylinder",
+        "x": -1.95,
+        "y": 4.65,
+        "z": 0.86,
+        "width": 0.4,
+        "depth": 0.26,
+        "height": 1.68,
+        "color_hex": "#1d2022"
+      },
+      {
+        "name": "PROP_Extra_3",
+        "shape": "cylinder",
+        "x": -1.3,
+        "y": 4.65,
+        "z": 0.85,
+        "width": 0.38,
+        "depth": 0.26,
+        "height": 1.66,
+        "color_hex": "#252829"
+      },
+      {
+        "name": "PROP_Extra_4",
+        "shape": "cylinder",
+        "x": -0.65,
+        "y": 4.65,
+        "z": 0.87,
+        "width": 0.36,
+        "depth": 0.26,
+        "height": 1.7,
+        "color_hex": "#2b2e30"
+      },
+      {
+        "name": "PROP_Extra_5",
+        "shape": "cylinder",
+        "x": 0.72,
+        "y": 4.65,
+        "z": 0.88,
+        "width": 0.4,
+        "depth": 0.26,
+        "height": 1.72,
+        "color_hex": "#2f3334"
+      },
+      {
+        "name": "PROP_Extra_6",
+        "shape": "cylinder",
+        "x": 1.32,
+        "y": 4.65,
+        "z": 0.86,
+        "width": 0.38,
+        "depth": 0.26,
+        "height": 1.68,
+        "color_hex": "#35393a"
+      },
+      {
+        "name": "PROP_Extra_7",
+        "shape": "cylinder",
+        "x": 1.98,
+        "y": 4.65,
+        "z": 0.85,
+        "width": 0.36,
+        "depth": 0.26,
+        "height": 1.66,
+        "color_hex": "#383c3d"
+      },
+      {
+        "name": "PROP_Extra_8",
+        "shape": "cylinder",
+        "x": 2.55,
+        "y": 4.65,
+        "z": 0.86,
+        "width": 0.38,
+        "depth": 0.26,
+        "height": 1.68,
+        "color_hex": "#303435"
+      }
+    ]
+  },
+  "lights": [
+    {
+      "id": "back_window",
+      "role": "rim",
+      "name": "Contraluz — Luz Exterior Ventana Trasera (6500K)",
+      "fixture": "Luz día nublada entrando por ventana trasera (Y=+5.7m)",
+      "diffusion": "Full Grid Cloth (~2.2 stops)",
+      "x": 1.85,
+      "y": 5.65,
+      "z": 2.15,
+      "width": 2.1,
+      "height": 1.6,
+      "spread_deg": 120,
+      "kelvin": 6500,
+      "gel_color": "#f4f8f5",
+      "watts": 420,
+      "ev": 0,
+      "color": "#38bdf8",
+      "look_at": [
+        0,
+        0,
+        1.55
+      ],
+      "enabled": true
+    },
+    {
+      "id": "key",
+      "role": "key",
+      "name": "Key / Wrap — Rebote Lateral-Trasero Der. (5800K)",
+      "fixture": "Rebote suave ventana / Softbank lateral-trasero derecho",
+      "diffusion": "1/2 Grid Cloth / LEE 250 (~1.2 stops)",
+      "x": 2.35,
+      "y": 0.85,
+      "z": 2.05,
+      "width": 1.6,
+      "height": 1.8,
+      "spread_deg": 115,
+      "kelvin": 5800,
+      "gel_color": "#ffffff",
+      "watts": 24,
+      "ev": 0,
+      "color": "#f59e0b",
+      "enabled": true
+    }
+  ],
+  "modifiers": [
+    {
+      "id": "negfill",
+      "type": "negative_fill",
+      "name": "Negative Fill (6×6' Floppy Izq.)",
+      "x": -1.15,
+      "y": -0.15,
+      "z": 1.55,
+      "width": 2,
+      "height": 2.2,
+      "enabled": true
+    }
+  ],
+  "calibration_status": "pass",
+  "calibration_message": "Calibrado por Composición + False Color IRE (p10/p50/p90 igualados)."
+}
